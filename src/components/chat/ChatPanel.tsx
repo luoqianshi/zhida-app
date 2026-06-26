@@ -15,6 +15,7 @@ export function ChatPanel() {
   const activeId = useChatStore((s) => s.activeConversationId);
   const conversations = useChatStore((s) => s.conversations);
   const isLoading = useChatStore((s) => s.isLoading);
+  const knowledgeBaseLoaded = useChatStore((s) => s.knowledgeBaseLoaded);
   const createConversation = useChatStore((s) => s.createConversation);
   const addMessage = useChatStore((s) => s.addMessage);
   const updateLastMessage = useChatStore((s) => s.updateLastMessage);
@@ -67,16 +68,45 @@ export function ChatPanel() {
   };
 
   const handleQuickTag = (tag: string) => {
-    if (!activeId) {
-      createConversation();
-    }
-    setTimeout(() => handleSend(tag), 0);
+    const convId = activeId || createConversation();
+    // addMessage 需要用 store 的最新值，直接用返回的 convId
+    const userMsg: Message = {
+      id: generateId(),
+      role: 'user',
+      content: tag,
+      timestamp: Date.now(),
+    };
+    addMessage(convId, userMsg);
+    setIsLoading(true);
+
+    const botMsg: Message = {
+      id: generateId(),
+      role: 'assistant',
+      content: '',
+      timestamp: Date.now(),
+    };
+    addMessage(convId, botMsg);
+
+    sendChatMessage(tag)
+      .then((result) => {
+        updateLastMessage(convId, result.reply, {
+          confidence: result.confidence,
+          source: result.source?.question,
+          isNotFound: result.isNotFound,
+        });
+      })
+      .catch(() => {
+        updateLastMessage(convId, '请求失败，请稍后重试。', { isNotFound: false });
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   if (!activeConv) {
     return (
       <div className="flex flex-1 flex-col">
-        <WelcomeScreen />
+        <WelcomeScreen onQuickTag={handleQuickTag} />
         <div className="border-t px-4 py-3">
           <p className="text-center text-xs text-muted-foreground">点击「新建对话」开始提问</p>
         </div>
@@ -89,7 +119,7 @@ export function ChatPanel() {
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex items-center gap-2 border-b px-4 py-2.5">
-        <div className="h-2 w-2 rounded-full bg-green-500" />
+        <div className={`h-2 w-2 rounded-full ${knowledgeBaseLoaded ? 'bg-green-500' : 'bg-zinc-300'}`} />
         <span className="text-sm font-medium">智答知识库助手</span>
         <div className="ml-auto flex gap-1">
           <button className="rounded-md p-1.5 text-muted-foreground hover:bg-zinc-100">
@@ -109,7 +139,7 @@ export function ChatPanel() {
       {hasUserMessages ? (
         <MessageList messages={activeConv.messages} />
       ) : (
-        <WelcomeScreen />
+        <WelcomeScreen onQuickTag={handleQuickTag} />
       )}
 
       <ChatInput onSend={handleSend} disabled={isLoading} />

@@ -2,7 +2,11 @@
 
 import { QuickTags } from './QuickTags';
 
-export function WelcomeScreen() {
+interface WelcomeScreenProps {
+  onQuickTag?: (tag: string) => void;
+}
+
+export function WelcomeScreen({ onQuickTag }: WelcomeScreenProps) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-4">
       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-100 mb-4">
@@ -18,7 +22,7 @@ export function WelcomeScreen() {
         我是企业知识库助手，你可以向我提问公司制度、流程规范等相关问题
       </p>
       <div className="mt-6">
-        <QuickTags />
+        <QuickTags onSelect={onQuickTag} />
       </div>
     </div>
   );
