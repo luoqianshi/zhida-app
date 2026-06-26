@@ -16,7 +16,7 @@ export function MessageList({ messages }: MessageListProps) {
   }, [messages]);
 
   return (
-    <div className="flex-1 overflow-y-auto">
+    <div className="flex-1 overflow-y-auto px-2">
       {messages.map((msg) => (
         <MessageBubble key={msg.id} message={msg} />
       ))}

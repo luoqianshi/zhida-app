@@ -7,12 +7,11 @@ export function KnowledgeStatusBar() {
   const count = useChatStore((s) => s.knowledgeBaseCount);
 
   return (
-    <div className="border-t px-4 py-2">
-      <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <div className={`h-2 w-2 rounded-full ${loaded ? 'bg-green-500' : 'bg-zinc-300'}`} />
-        <span>知识库状态：{loaded ? `已加载 ${count} 条问答对` : '未加载'}</span>
+    <div className="border-t border-white/[0.04] px-5 py-3">
+      <div className="flex items-center gap-2 text-[11px] text-white/25">
+        <div className={`h-1.5 w-1.5 rounded-full transition-all duration-500 ${loaded ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.4)] animate-breathe' : 'bg-white/15'}`} />
+        <span>{loaded ? `${count} 条已加载` : '未连接'}</span>
       </div>
-      <p className="mt-1 text-xs text-zinc-300">v1.0.0</p>
     </div>
   );
 }

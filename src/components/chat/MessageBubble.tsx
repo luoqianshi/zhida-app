@@ -21,42 +21,54 @@ export function MessageBubble({ message }: MessageBubbleProps) {
 
   if (isNotFound) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-3">
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
-          <div className="mb-1 flex items-center gap-2">
-            <svg className="h-4 w-4 text-amber-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <circle cx="8" cy="8" r="7" />
-              <path d="M8 5v2M8 9v2" strokeLinecap="round" />
-            </svg>
-            <span className="text-sm font-medium text-amber-800">暂未收录</span>
+      <div className="mx-auto max-w-lg px-6 py-3 animate-message-in">
+        <div className="glass rounded-2xl p-4 border-amber-400/20" style={{ background: 'rgba(251, 191, 36, 0.04)' }}>
+          <div className="mb-2 flex items-center gap-2">
+            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-400/10">
+              <svg className="h-3 w-3 text-amber-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M8 3v5M8 11v2" strokeLinecap="round" />
+              </svg>
+            </div>
+            <span className="font-heading text-xs font-medium tracking-wide text-amber-400/80 uppercase">
+              未收录
+            </span>
           </div>
-          <p className="text-sm text-amber-900">{message.content}</p>
+          <p className="text-sm leading-relaxed text-white/60">{message.content}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className={`flex gap-3 px-4 py-3 ${isUser ? 'flex-row-reverse' : ''}`}>
-      <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-medium ${isUser ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-600'}`}>
-        {isUser ? '我' : (
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <rect x="0.5" y="0.5" width="5" height="5" rx="0.5" fill="currentColor" />
-            <rect x="6.5" y="0.5" width="5" height="5" rx="0.5" fill="currentColor" />
-            <rect x="0.5" y="6.5" width="5" height="5" rx="0.5" fill="currentColor" />
-            <rect x="6.5" y="6.5" width="5" height="5" rx="0.5" fill="currentColor" />
+    <div className={`flex gap-3 px-6 py-3 animate-message-in ${isUser ? 'flex-row-reverse' : ''}`}>
+      {/* Avatar */}
+      {!isUser && (
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-white/[0.06]">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="1" y="1" width="6" height="6" rx="1.5" fill="#818cf8" opacity="0.8" />
+            <rect x="9" y="1" width="6" height="6" rx="1.5" fill="#a78bfa" opacity="0.6" />
+            <rect x="1" y="9" width="6" height="6" rx="1.5" fill="#a78bfa" opacity="0.6" />
+            <rect x="9" y="9" width="6" height="6" rx="1.5" fill="#818cf8" opacity="0.4" />
           </svg>
-        )}
-      </div>
-      <div className={`max-w-[75%] ${isUser ? 'items-end' : 'items-start'}`}>
-        <div className={`rounded-lg px-3 py-2 text-sm leading-relaxed ${isUser ? 'bg-zinc-900 text-white' : 'border border-zinc-200 bg-white text-zinc-800'}`}>
+        </div>
+      )}
+
+      <div className={`max-w-[70%] ${isUser ? 'items-end' : 'items-start'}`}>
+        <div className={`rounded-2xl px-4 py-3 text-[13.5px] leading-relaxed ${
+          isUser
+            ? 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/10'
+            : 'glass'
+        }`}>
           {message.content}
         </div>
-        <div className={`mt-1 flex items-center gap-2 text-xs text-muted-foreground ${isUser ? 'flex-row-reverse' : ''}`}>
+        <div className={`mt-1.5 flex items-center gap-2 text-[11px] text-white/15 ${isUser ? 'flex-row-reverse' : ''}`}>
           <span>{new Date(message.timestamp).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</span>
           {!isUser && (
-            <button className="rounded p-0.5 hover:bg-zinc-100" onClick={handleCopy}>
-              {copied ? <Check className="h-3 w-3 text-green-600" /> : <Copy className="h-3 w-3" />}
+            <button
+              className="rounded-md p-1 transition-all hover:bg-white/[0.06] hover:text-white/40"
+              onClick={handleCopy}
+            >
+              {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
             </button>
           )}
         </div>

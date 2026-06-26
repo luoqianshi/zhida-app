@@ -16,9 +16,17 @@ export default function Home() {
   }, [setKnowledgeBaseStatus]);
 
   return (
-    <div className="flex h-screen bg-white">
-      <Sidebar />
-      <ChatPanel />
+    <div className="noise-overlay relative flex h-screen overflow-hidden bg-[#0a0a1a]">
+      {/* Ambient orbs */}
+      <div className="ambient-orb ambient-orb-1" />
+      <div className="ambient-orb ambient-orb-2" />
+      <div className="ambient-orb ambient-orb-3" />
+
+      {/* App shell */}
+      <div className="relative z-10 flex h-full w-full">
+        <Sidebar />
+        <ChatPanel />
+      </div>
     </div>
   );
 }

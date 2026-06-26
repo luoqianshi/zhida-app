@@ -1,7 +1,7 @@
 'use client';
 
 import { useChatStore } from '@/store/chat-store';
-import { MessageSquare, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 
 export function ConversationList() {
   const conversations = useChatStore((s) => s.conversations);
@@ -17,25 +17,29 @@ export function ConversationList() {
   }, {});
 
   return (
-    <div className="space-y-1">
+    <div className="space-y-0.5">
       {Object.entries(grouped).map(([date, items]) => (
-        <div key={date}>
-          <p className="px-2 py-1 text-xs text-muted-foreground">{date}</p>
+        <div key={date} className="mb-2">
+          <p className="px-3 py-1.5 text-[11px] text-white/20">{date}</p>
           {items.map((c) => (
             <div
               key={c.id}
-              className={`group flex items-center gap-2 rounded-md px-2 py-1.5 text-sm cursor-pointer transition-colors ${
-                c.id === activeId ? 'bg-zinc-100 text-zinc-900' : 'text-zinc-600 hover:bg-zinc-50'
+              className={`group relative flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] cursor-pointer transition-all duration-300 ${
+                c.id === activeId
+                  ? 'bg-white/[0.08] text-white shadow-[0_0_12px_rgba(129,140,248,0.08)]'
+                  : 'text-white/50 hover:bg-white/[0.04] hover:text-white/80'
               }`}
               onClick={() => setActive(c.id)}
             >
-              <MessageSquare className="h-3.5 w-3.5 shrink-0" />
-              <span className="flex-1 truncate">{c.title}</span>
+              {c.id === activeId && (
+                <div className="absolute left-0 top-1/2 -translate-y-1/2 h-4 w-[3px] rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.5)]" />
+              )}
+              <span className={`flex-1 truncate pl-1 ${c.id === activeId ? 'font-medium' : ''}`}>{c.title}</span>
               <button
-                className="hidden shrink-0 rounded p-0.5 hover:bg-zinc-200 group-hover:block"
+                className="invisible group-hover:visible flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-white/0 hover:bg-white/10 hover:text-white/40 transition-all"
                 onClick={(e) => { e.stopPropagation(); deleteConv(c.id); }}
               >
-                <Trash2 className="h-3 w-3 text-zinc-400" />
+                <Trash2 className="h-3 w-3" />
               </button>
             </div>
           ))}
